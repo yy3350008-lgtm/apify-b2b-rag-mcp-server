@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apify-b2b-rag-mcp-server"
-version = "0.1.0"
-description = "MCP server for B2B lead enrichment, AI Search (GEO) SEO auditing, OpenAPI/docs RAG chunking, Shopify price monitoring, and GitHub developer intelligence."
+version = "0.2.0"
+description = "10-in-1 MCP server for B2B leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunking, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, hiring intent, Shopify & GitHub intelligence."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

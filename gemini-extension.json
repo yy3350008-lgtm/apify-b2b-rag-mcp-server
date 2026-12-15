@@ -1,7 +1,7 @@
 {
   "name": "apify-b2b-rag-mcp",
-  "version": "0.1.0",
-  "description": "B2B contact enrichment, AI Search (GEO) SEO auditing, OpenAPI RAG chunking, Shopify price monitoring & GitHub intelligence via MCP.",
+  "version": "0.2.0",
+  "description": "10-in-1 MCP suite: B2B contact leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunker, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, hiring intent, Shopify & GitHub intelligence.",
   "mcpServers": {
     "apify-b2b-rag": {
       "command": "uvx",

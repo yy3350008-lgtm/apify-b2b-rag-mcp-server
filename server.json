@@ -1,7 +1,7 @@
 {
   "name": "io.github.yy3350008-lgtm/apify-b2b-rag-mcp-server",
-  "description": "B2B contact scraping, AI SEO/GEO auditing, RAG chunking, Shopify & GitHub intelligence MCP tools.",
-  "version": "0.1.0",
+  "description": "10-in-1 MCP suite for B2B leads, AI Search GEO/SEO audit, docs/OpenAPI RAG chunking, SEC EDGAR XBRL, arXiv/PubMed, YouTube chapters, HN/Hiring intent, Shopify & GitHub intelligence.",
+  "version": "0.2.0",
   "repository": {
     "url": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server",
     "source": "github"
