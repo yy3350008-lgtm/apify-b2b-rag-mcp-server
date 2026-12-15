@@ -2,17 +2,28 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05-blue)](https://modelcontextprotocol.io)
+[![Glama MCP Server](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server)
 [![RapidAPI Gateway](https://img.shields.io/badge/RapidAPI-OpenAPI_3.0_Live-0055da)](https://rapidapi.com/ZayneY0UNG/api/zeitgeist-ai-rag-and-b2b-data-suite)
 [![Tools](https://img.shields.io/badge/Tools-10_Cloud_APIs-purple)](https://apify.com/ponderable_zeitgeist)
 
 Zero-dependency **Model Context Protocol (MCP)** server & hosted **OpenAPI 3.0 REST Gateway** connecting **Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Gemini CLI, LangChain, and n8n** to **10 specialized structured web intelligence, B2B buying/hiring intent, financial SEC EDGAR XBRL, scientific research, and RAG chunking cloud tools** — with zero local browser or proxy setup required.
+
+## Try Online & Inspect on Glama
+
+<a href="https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server/badges/card.svg" alt="Apify B2B Lead, FinTech, Research & RAG MCP Server on Glama" />
+</a>
+
+Before installing locally, visit our [Glama MCP Server Listing](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server) where you can:
+- Browse all 10 tool schemas, input parameters, and check our server's quality & security score
+- Test the server interactively online using the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## 10 Included Cloud Extraction & RAG Tools
 
 | # | MCP Tool Name | REST Endpoint (`zeitgeist-ai-rag-and-b2b-data-suite.p.rapidapi.com`) | Capability & Structured Output | Apify Store Endpoint |
 |---|---|---|---|---|
 | 1 | `extract_b2b_contacts_and_markdown` | `POST /v1/b2b/lead-markdown` | Verified business emails, phone numbers, social links, 36+ SaaS tech-stack fingerprints & clean LLM Markdown | [B2B Email & Website to Markdown Scraper](https://apify.com/ponderable_zeitgeist/b2b-lead-ai-markdown-extractor) |
-| 2 | `audit_ai_search_geo_and_seo` | `POST /v1/seo/geo-schema-audit` | AI Search / Generative Engine Optimization (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `/llms.txt`), JSON-LD Schema.org & broken links | [AI Search (GEO) & Technical SEO Auditor](https://apify.com/ponderable_zeitgeist/ai-seo-geo-schema-auditor) |
+| 2 | `audit_ai_search_geo_and_seo` | `POST /v1/seo/ai-geo-schema-audit` | AI Search / Generative Engine Optimization (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `/llms.txt`), JSON-LD Schema.org & broken links | [AI Search (GEO) & Technical SEO Auditor](https://apify.com/ponderable_zeitgeist/ai-seo-geo-schema-auditor) |
 | 3 | `chunk_docs_and_openapi_for_rag` | `POST /v1/rag/docs-openapi-chunker` | Token-bounded, code-fence-safe Markdown chunks + SHA-256 vector IDs from docs, sitemaps & OpenAPI 3.x specs | [Docs, Sitemap & OpenAPI RAG Chunker](https://apify.com/ponderable_zeitgeist/mcp-docs-openapi-rag-chunker) |
 | 4 | `monitor_shopify_price_and_stock` | `POST /v1/ecommerce/shopify-price-stock` | Real-time Shopify & Schema.org SKU variant pricing, discounts, stock availability & 18-currency USD normalization | [Shopify & E-Commerce Price/Stock Monitor](https://apify.com/ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor) |
 | 5 | `extract_github_repo_and_dev_leads` | `POST /v1/github/oss-dev-leads` | GitHub repository velocity, AI/MCP stack manifests, SPDX commercial license risk & public contributor leads | [GitHub Repo & Developer Lead Scraper](https://apify.com/ponderable_zeitgeist/github-oss-dev-lead-intelligence) |
@@ -67,7 +78,7 @@ Get a free `APIFY_API_TOKEN` ($5/month free platform credit included) from [Apif
 {
   "mcpServers": {
     "apify-b2b-rag-remote": {
-      "url": "https://mcp.apify.com?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor,ponderable_zeitgeist/ai-seo-geo-schema-auditor,ponderable_zeitgeist/mcp-docs-openapi-rag-chunker,ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor,ponderable_zeitgeist/github-oss-dev-lead-intelligence,ponderable_zeitgeist/youtube-transcript-rag-chapter-extractor,ponderable_zeitgeist/hn-dev-buying-intent-lead-miner,ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor",
+      "url": "https://mcp.apify.com?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor,ponderable_zeitgeist/ai-seo-geo-schema-auditor,ponderable_zeitgeist/mcp-docs-openapi-rag-chunker,ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor,ponderable_zeitgeist/github-oss-dev-lead-intelligence,ponderable_zeitgeist/youtube-transcript-rag-chapter-extractor,ponderable_zeitgeist/hn-dev-buying-intent-lead-miner,ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor,ponderable_zeitgeist/arxiv-pubmed-research-paper-rag-extractor",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
