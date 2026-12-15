@@ -1,0 +1,18 @@
+{
+  "name": "apify-b2b-rag-mcp",
+  "version": "0.1.0",
+  "description": "B2B contact enrichment, AI Search (GEO) SEO auditing, OpenAPI RAG chunking, Shopify price monitoring & GitHub intelligence via MCP.",
+  "mcpServers": {
+    "apify-b2b-rag": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server",
+        "apify-b2b-rag-mcp"
+      ],
+      "env": {
+        "APIFY_API_TOKEN": "${APIFY_API_TOKEN}"
+      }
+    }
+  }
+}
