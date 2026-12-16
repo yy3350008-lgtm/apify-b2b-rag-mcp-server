@@ -96,3 +96,10 @@ gemini extensions install https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-se
 ## License
 
 MIT License.
+
+## Self-Hosted Commercial Source Suite & n8n Workflows Pack (Instant Download)
+
+Prefer air-gapped self-hosting with zero recurring SaaS usage fees, or ready-to-import commercial n8n workflows?
+
+- **[10-in-1 Zero-Browser AI RAG & B2B Python + FastAPI + MCP Source Suite ($19)](https://6982433085133.gumroad.com/l/ai-rag-b2b-python-mcp-suite)** — Complete commercial Python source for all 10 extraction engines, FastAPI OpenAPI 3.0 Gateway, MCP Server, runnable Colab notebook, and commercial team license.
+- **[3x Commercial n8n AI, SEC EDGAR XBRL & Shopify Automation Workflows Pack ($9)](https://6982433085133.gumroad.com/l/n8n-ai-sec-shopify-workflows)** — Production `.n8n.json` workflows (20-node SEC EDGAR XBRL Risk Alert, Competitor Shopify SKU Price/Stock Monitor, and B2B Contact + GEO Sales Router).
