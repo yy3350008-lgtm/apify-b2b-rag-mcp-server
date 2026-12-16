@@ -19,8 +19,8 @@ TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "urls": {"type": "array", "items": {"type": "string"}, "description": "Target company URLs or domains (e.g. ['https://stripe.com'])."},
-                "crawlContactPages": {"type": "boolean", "default": True},
-                "maxPagesPerDomain": {"type": "integer", "default": 3, "minimum": 1, "maximum": 15}
+                "crawlContactPages": {"type": "boolean", "default": True, "description": "Whether to crawl /contact, /about, /pricing, and /llms.txt pages for deeper contact discovery."},
+                "maxPagesPerDomain": {"type": "integer", "default": 3, "minimum": 1, "maximum": 15, "description": "Maximum number of internal pages to crawl per target domain."}
             },
             "required": ["urls"]
         },
@@ -34,8 +34,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "urls": {"type": "array", "items": {"type": "string"}, "description": "Website URLs to audit."},
-                "checkBrokenLinks": {"type": "boolean", "default": True}
+                "urls": {"type": "array", "items": {"type": "string"}, "description": "Website URLs to audit for AI Search (GEO) and technical SEO readiness."},
+                "checkBrokenLinks": {"type": "boolean", "default": True, "description": "Whether to verify outbound and internal links for HTTP 4xx/5xx errors."}
             },
             "required": ["urls"]
         },
@@ -49,8 +49,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "urls": {"type": "array", "items": {"type": "string"}, "description": "Documentation, sitemap, /llms.txt, or OpenAPI JSON/YAML URLs."},
-                "maxPages": {"type": "integer", "default": 10, "minimum": 1, "maximum": 100}
+                "urls": {"type": "array", "items": {"type": "string"}, "description": "Documentation, sitemap, /llms.txt, or OpenAPI JSON/YAML URLs to chunk for RAG."},
+                "maxPages": {"type": "integer", "default": 10, "minimum": 1, "maximum": 100, "description": "Maximum documentation pages or endpoints to fetch and chunk."}
             },
             "required": ["urls"]
         },
@@ -64,8 +64,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "productUrls": {"type": "array", "items": {"type": "string"}, "description": "Shopify store or product URLs."},
-                "targetCurrency": {"type": "string", "default": "USD"}
+                "productUrls": {"type": "array", "items": {"type": "string"}, "description": "Shopify storefront or product URLs to monitor."},
+                "targetCurrency": {"type": "string", "default": "USD", "description": "Three-letter ISO currency code for normalized price output (e.g. 'USD', 'EUR')."}
             },
             "required": ["productUrls"]
         },
@@ -79,8 +79,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "repositories": {"type": "array", "items": {"type": "string"}, "description": "GitHub repos in 'owner/repo' or URL format."},
-                "enrichMaintainers": {"type": "boolean", "default": True}
+                "repositories": {"type": "array", "items": {"type": "string"}, "description": "GitHub repositories in 'owner/repo' or full GitHub URL format."},
+                "enrichMaintainers": {"type": "boolean", "default": True, "description": "Whether to enrich public maintainer profiles, organizations, and contact links."}
             },
             "required": ["repositories"]
         },
@@ -94,8 +94,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "videoUrls": {"type": "array", "items": {"type": "string"}, "description": "YouTube video URLs or 11-character video IDs."},
-                "preferredLanguages": {"type": "array", "items": {"type": "string"}, "default": ["en", "zh-Hans", "zh"]}
+                "videoUrls": {"type": "array", "items": {"type": "string"}, "description": "YouTube watch URLs or 11-character video IDs."},
+                "preferredLanguages": {"type": "array", "items": {"type": "string"}, "default": ["en", "zh-Hans", "zh"], "description": "Ordered list of preferred subtitle language codes."}
             },
             "required": ["videoUrls"]
         },
@@ -109,8 +109,8 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "keywords": {"type": "array", "items": {"type": "string"}, "description": "Competitor names, SaaS categories, or pain-point phrases."},
-                "sources": {"type": "array", "items": {"type": "string"}, "default": ["hn_stories", "hn_comments", "devto", "stackoverflow"]}
+                "keywords": {"type": "array", "items": {"type": "string"}, "description": "Competitor names, SaaS categories, or developer pain-point phrases to monitor."},
+                "sources": {"type": "array", "items": {"type": "string"}, "default": ["hn_stories", "hn_comments", "devto", "stackoverflow"], "description": "Developer community sources to query concurrently."}
             },
             "required": ["keywords"]
         },
@@ -125,7 +125,7 @@ TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "tickersOrCiks": {"type": "array", "items": {"type": "string"}, "description": "US stock tickers (e.g. ['NVDA', 'AAPL', 'MSFT']) or 10-digit SEC CIKs."},
-                "formTypes": {"type": "array", "items": {"type": "string"}, "default": ["10-K", "10-Q", "8-K"]}
+                "formTypes": {"type": "array", "items": {"type": "string"}, "default": ["10-K", "10-Q", "8-K"], "description": "SEC EDGAR filing form types to retrieve."}
             },
             "required": ["tickersOrCiks"]
         },
@@ -140,7 +140,7 @@ TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "queries": {"type": "array", "items": {"type": "string"}, "description": "Scientific, AI/ML, quantitative finance, or biomedical search queries."},
-                "sources": {"type": "array", "items": {"type": "string"}, "default": ["arxiv", "pubmed", "openalex"]}
+                "sources": {"type": "array", "items": {"type": "string"}, "default": ["arxiv", "pubmed", "openalex"], "description": "Academic literature databases to query concurrently."}
             },
             "required": ["queries"]
         },
@@ -155,7 +155,7 @@ TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "roleKeywords": {"type": "array", "items": {"type": "string"}, "description": "Target role or tech keywords (e.g. ['AI', 'Machine Learning', 'Data', 'Platform'])."},
-                "greenhouseBoards": {"type": "array", "items": {"type": "string"}, "default": ["anthropic", "stripe", "cloudflare", "vercel"]}
+                "greenhouseBoards": {"type": "array", "items": {"type": "string"}, "default": ["anthropic", "stripe", "cloudflare", "vercel"], "description": "Greenhouse ATS company board tokens to scan for live technical roles."}
             },
             "required": ["roleKeywords"]
         },
@@ -202,7 +202,7 @@ def call_apify_actor(actor_id: str, payload: Dict[str, Any]) -> Any:
         raise RuntimeError("Missing APIFY_API_TOKEN environment variable. Get a free token at https://console.apify.com/settings/integrations")
     url = f"https://api.apify.com/v2/acts/{urllib.parse.quote(actor_id)}/run-sync-get-dataset-items?token={urllib.parse.quote(token)}&timeout=120"
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": "apify-b2b-rag-mcp-server/0.2.0"}, method="POST")
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": "apify-b2b-rag-mcp-server/1.1.1"}, method="POST")
     with urllib.request.urlopen(req, timeout=130) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -213,13 +213,15 @@ def handle_request(msg: Dict[str, Any]) -> Dict[str, Any] | None:
     if req_id is None:
         return None
     if method == "initialize":
+        client_pv = ((msg.get("params") or {}).get("protocolVersion") or "2024-11-05")
+        pv = client_pv if client_pv in ("2024-11-05", "2025-03-26") else "2024-11-05"
         return {
             "jsonrpc": "2.0",
             "id": req_id,
             "result": {
-                "protocolVersion": "2024-11-05",
+                "protocolVersion": pv,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "apify-b2b-rag-mcp-server", "version": "0.2.0"}
+                "serverInfo": {"name": "apify-b2b-rag-mcp-server", "version": "1.1.1"}
             }
         }
     if method == "ping":
