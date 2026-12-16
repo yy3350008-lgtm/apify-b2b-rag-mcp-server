@@ -1,5 +1,7 @@
 # Apify B2B Lead, FinTech, Research & RAG MCP Server (10-in-1 Suite)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yy3350008-lgtm-apify-b2b-rag-mcp-server-e1f98a5c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yy3350008-lgtm-apify-b2b-rag-mcp-server-e1f98a5c)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05-blue)](https://modelcontextprotocol.io)
 [![Glama MCP Server](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server)
