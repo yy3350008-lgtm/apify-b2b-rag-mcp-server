@@ -1,0 +1,19 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyApiToken
+    properties:
+      apifyApiToken:
+        type: string
+        description: Your Apify API Token (free $5/month credit at https://console.apify.com/settings/integrations)
+  commandFunction: |-
+    (config) => ({
+      command: 'apify-b2b-rag-mcp',
+      args: [],
+      env: {
+        APIFY_API_TOKEN: config.apifyApiToken
+      }
+    })
