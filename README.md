@@ -120,6 +120,15 @@ Prefer a focused lightweight CLI + GitHub Action for CI/CD pipelines?
 - **[`shopify-price-ai-seo-mcp`](https://github.com/yy3350008-lgtm/shopify-price-ai-seo-mcp)** — Dedicated Shopify Competitor Price/Stock Monitor & AI Search (`llms.txt` / GEO / Schema.org) PR CI Gate (`--fail-under-geo-score 80`).
 - **[`sec-edgar-arxiv-rag-mcp`](https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp)** — Dedicated SEC EDGAR `10-K`/`10-Q` US-GAAP XBRL Peer Benchmark & arXiv / PubMed / OpenAlex Literature RAG CLI + MCP.
 
+---
+
+## Self-Hosted Commercial Source Suite & Ready-to-Import n8n Workflows
+
+Prefer **air-gapped self-hosting** (zero recurring cloud API usage fees) or **ready-to-import `.n8n.json` automation workflows**?
+
+- **[10-in-1 Zero-Browser AI RAG & B2B Python + FastAPI + MCP Source Suite ($19)](https://6982433085133.gumroad.com/l/ai-rag-b2b-python-mcp-suite)** — Complete standalone commercial Python source for all 10 extraction engines (SEC EDGAR XBRL, Shopify SKU, AI Search/GEO, arXiv/PubMed, B2B Contacts, OpenAPI RAG, YouTube, GitHub, HN Buying Intent), unified FastAPI OpenAPI 3.0 Gateway, stdio MCP Server, and runnable Google Colab notebook.
+- **[3x Commercial n8n AI, SEC EDGAR XBRL & Shopify Automation Workflows Pack ($9)](https://6982433085133.gumroad.com/l/n8n-ai-sec-shopify-workflows)** — Production `.n8n.json` templates: 20-Node SEC EDGAR XBRL Financial Risk Alert -> Slack/Sheets, Competitor Shopify Multi-Variant Price-Drop & Restock Monitor -> Slack/Gmail, and Inbound Domain B2B Contact + GEO Score Sales Router.
+
 ## License
 
 MIT — [LICENSE](LICENSE)
