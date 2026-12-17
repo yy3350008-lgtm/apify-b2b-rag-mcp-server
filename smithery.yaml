@@ -3,17 +3,14 @@ startCommand:
   type: stdio
   configSchema:
     type: object
-    required:
-      - apifyApiToken
+    required: []
     properties:
-      apifyApiToken:
+      apifyToken:
         type: string
-        description: Your Apify API Token (free $5/month credit at https://console.apify.com/settings/integrations)
+        description: Optional Apify API token for multi-site cloud batch runs (leave empty for instant zero-API-key direct mode)
   commandFunction: |-
     (config) => ({
-      command: 'apify-b2b-rag-mcp',
+      command: "apify-b2b-rag-mcp",
       args: [],
-      env: {
-        APIFY_API_TOKEN: config.apifyApiToken
-      }
+      env: config && config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
     })
