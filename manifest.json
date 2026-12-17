@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "apify-b2b-rag-mcp-server",
   "display_name": "Apify 9-in-1 B2B, Shopify, GEO, SEC XBRL & Scientific RAG Suite",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "9-in-1 MCP suite for Shopify pricing, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B leads, YouTube chapters & OpenAPI RAG.",
   "author": {
     "name": "Zayne Yang",

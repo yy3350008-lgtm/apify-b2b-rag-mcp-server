@@ -1,6 +1,6 @@
 {
   "name": "apify-b2b-rag-mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "10-in-1 MCP suite: B2B contact leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunker, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, hiring intent, Shopify & GitHub intelligence.",
   "mcpServers": {
     "apify-b2b-rag": {

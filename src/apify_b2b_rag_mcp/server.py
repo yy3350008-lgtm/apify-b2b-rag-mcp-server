@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as _ET
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 AI_BOTS: Tuple[str, ...] = (
     "GPTBot",

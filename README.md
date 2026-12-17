@@ -5,28 +5,28 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server)
 [![Install in Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=apify-b2b-rag&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJnaXQraHR0cHM6Ly9naXRodWIuY29tL3l5MzM1MDAwOC1sZ3RtL2FwaWZ5LWIyYi1yYWctbWNwLXNlcnZlciIsIm1jcCJdLCJlbnYiOnsiQVBJRllfVE9LRU4iOiJZT1VSX0ZSRUVfQVBJRllfVE9LRU4ifX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-1--Click_Install_MCP-007ACC?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=apify-b2b-rag&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22git%2Bhttps%3A//github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server%22%2C%22mcp%22%5D%2C%22env%22%3A%7B%22APIFY_TOKEN%22%3A%22YOUR_FREE_APIFY_TOKEN%22%7D%7D)
-[![Release v0.5.0](https://img.shields.io/badge/Release-v0.5.0_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest)
+[![Release v0.5.1](https://img.shields.io/badge/Release-v0.5.1_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **[English](README.md) · [简体中文 Showcase](README_ZH.md) · [Get Free `$5/mo` `APIFY_TOKEN` (No Credit Card)](https://console.apify.com/settings/integrations) · [SEC XBRL Benchmark on DEV.to](https://dev.to/yy3350008lgtm/stop-feeding-15-mb-ixbrl-html-to-llms-zero-clone-sec-edgar-xbrl-arxivpubmed-rag-via-mcp-in-1-3706) · [Shopify & GEO CI Guide on DEV.to](https://dev.to/yy3350008lgtm/automated-shopify-competitor-price-drift-ai-search-llmstxt-geo-ci-gate-in-1-line-503k)**
 
 ![Terminal Demo](assets/terminal-demo.svg)
 
-## 1-Command Zero-Clone & Zero-API-Key Live Quickstart (`v0.5.0`)
+## 1-Command Zero-Clone & Zero-API-Key Live Quickstart (`v0.5.1`)
 
-**New in `v0.5.0` — Zero-API-Key Direct Single-Site Mode:** Extract **live** B2B emails, phones, social links, 30+ SaaS tech-stack tags, clean LLM/RAG Markdown, `/llms.txt` + `0–100` AI Search (GEO) audits, and RAG chunks on any public website immediately with **zero API keys** and **zero dependencies**. Need multi-domain batching (100+ sites), deep contact crawling, or residential anti-bot proxies? Set a free `APIFY_TOKEN` (**$5/month free starter credit, no credit card**) to auto-switch to Apify Cloud:
+**New in `v0.5.1` — Zero-API-Key Direct Single-Site Mode:** Extract **live** B2B emails, phones, social links, 30+ SaaS tech-stack tags, clean LLM/RAG Markdown, `/llms.txt` + `0–100` AI Search (GEO) audits, and RAG chunks on any public website immediately with **zero API keys** and **zero dependencies**. Need multi-domain batching (100+ sites), deep contact crawling, or residential anti-bot proxies? Set a free `APIFY_TOKEN` (**$5/month free starter credit, no credit card**) to auto-switch to Apify Cloud:
 
 ```bash
 # 1) Zero-Clone & Zero-API-Key LIVE Single-Site Run (<1s via prebuilt wheel or git, no token needed)
-uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl b2b https://apify.com --format markdown
-uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl geo https://apify.com --format markdown
-uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl chunk https://apify.com/llms.txt --format markdown
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.1-py3-none-any.whl b2b https://apify.com --format markdown
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.1-py3-none-any.whl geo https://apify.com --format markdown
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.1-py3-none-any.whl chunk https://apify.com/llms.txt --format markdown
 
 # 2) npx — Node.js / TypeScript environments (uses system Python 3.10+)
 npx -y github:yy3350008-lgtm/apify-b2b-rag-mcp-server demo
 
 # 3) pip — Virtualenv / global CLI install
-pip install https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl
+pip install https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.1-py3-none-any.whl
 apify-b2b-rag-mcp-server demo
 ```
 

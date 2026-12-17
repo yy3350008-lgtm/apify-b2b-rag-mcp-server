@@ -8,12 +8,12 @@
     "url": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server",
     "source": "github"
   },
-  "version": "0.5.0",
+  "version": "0.5.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/download/v0.5.0/apify-b2b-rag-mcp-server.mcpb",
-      "fileSha256": "6bc210d2be66eb2b93dadc01f5f54e6a8ffc202eb1b37c7ab85572ccea996f54",
+      "identifier": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/download/v0.5.1/apify-b2b-rag-mcp-server.mcpb",
+      "fileSha256": "5f496999c8ec3a0e063d4fc6b987cf330630f361f7b7ffdffa5803c878717bc2",
       "transport": {
         "type": "stdio"
       },
