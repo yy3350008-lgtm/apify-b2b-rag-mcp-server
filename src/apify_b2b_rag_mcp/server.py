@@ -888,34 +888,49 @@ def direct_shopify_single_store(url: str, max_products: int = 5, currency: str =
 def _direct_keyless_dispatch(tname: str, targs: Dict[str, Any], actor_id: str) -> Any:
     slug = actor_id.split("~")[-1]
     store_url = f"https://apify.com/ponderable_zeitgeist/{slug}"
+    one_click_url = f"https://console.apify.com/actors/ponderable_zeitgeist~{slug}/input"
     upgrade_tip = (
         f"Direct single-target mode active (APIFY_TOKEN not set). "
-        f"For multi-site batching, deep crawling, or anti-bot proxies, set APIFY_TOKEN "
-        f"($5/mo free credit, no card: https://console.apify.com/settings/integrations | Actor: {store_url})."
+        f"1-Click Cloud Batch Run ($5/mo free credit, no card): {one_click_url} | "
+        f"Or set APIFY_TOKEN (https://console.apify.com/settings/integrations | Store: {store_url})."
     )
 
     if tname == "extract_b2b_contacts_and_markdown":
         urls = _normalize_urls(targs.get("urls") or ["https://apify.com"])
         note = f"Processed first domain ({urls[0]}) in zero-key single-site mode ({len(urls)} requested). {upgrade_tip}" if len(urls) > 1 else upgrade_tip
-        return [direct_b2b_single_site(urls[0], crawl_contact=bool(targs.get("crawlContactPages", True)), batch_note=note)]
+        res_items = [direct_b2b_single_site(urls[0], crawl_contact=bool(targs.get("crawlContactPages", True)), batch_note=note)]
+        res_items[0]["oneClickCloudBatchUrl"] = one_click_url
+        return res_items
 
     if tname == "audit_ai_search_geo_and_seo":
         urls = _normalize_urls(targs.get("urls") or ["https://apify.com"])
         note = f"Audited first URL ({urls[0]}) in zero-key single-site mode ({len(urls)} requested). {upgrade_tip}" if len(urls) > 1 else upgrade_tip
-        return [direct_geo_seo_single_site(
+        res_items = [direct_geo_seo_single_site(
             urls[0],
             check_llms=bool(targs.get("checkLlmsTxt", True)),
             check_bots=bool(targs.get("checkRobotsAiBots", True)),
             batch_note=note,
         )]
+        res_items[0]["oneClickCloudBatchUrl"] = one_click_url
+        return res_items
 
     if tname == "chunk_docs_and_openapi_for_rag":
         urls = _normalize_urls(targs.get("urls") or ["https://apify.com/llms.txt"])
-        return direct_chunk_docs_single_url(urls[0])
+        chunks = direct_chunk_docs_single_url(urls[0])
+        if chunks and isinstance(chunks[0], dict):
+            chunks[0]["oneClickCloudBatchUrl"] = one_click_url
+            if len(urls) > 1:
+                chunks[0]["cloudBatchUpgrade"] = f"Chunked first URL ({urls[0]}) of {len(urls)} requested. {upgrade_tip}"
+        return chunks
 
     if tname == "monitor_shopify_price_and_stock":
         urls = _normalize_urls(targs.get("productUrls") or targs.get("storeUrls") or ["https://tentree.com"])
-        return direct_shopify_single_store(urls[0], max_products=int(targs.get("maxProductsPerStore", 5)), currency=str(targs.get("targetCurrency", "USD")))
+        prods = direct_shopify_single_store(urls[0], max_products=int(targs.get("maxProductsPerStore", 5)), currency=str(targs.get("targetCurrency", "USD")))
+        if prods and isinstance(prods[0], dict):
+            prods[0]["oneClickCloudBatchUrl"] = one_click_url
+            if len(urls) > 1:
+                prods[0]["cloudBatchUpgrade"] = f"Monitored first store ({urls[0]}) of {len(urls)} requested. {upgrade_tip}"
+        return prods
 
     if tname == "extract_github_repo_and_dev_leads":
         repos = targs.get("repositories") or ["modelcontextprotocol/servers"]
@@ -934,7 +949,8 @@ def _direct_keyless_dispatch(tname: str, targs: Dict[str, Any], actor_id: str) -
             "spdxLicense": (d.get("license") or {}).get("spdx_id"),
             "topics": d.get("topics") or [],
             "pushedAt": d.get("pushed_at"),
-            "cloudBatchUpgrade": upgrade_tip,
+            "oneClickCloudBatchUrl": one_click_url,
+            "cloudBatchUpgrade": f"Fetched 1/{len(repos)} repos in zero-key mode. {upgrade_tip}" if len(repos) > 1 else upgrade_tip,
         }]
 
     if tname == "mine_developer_buying_intent_leads":
@@ -951,6 +967,7 @@ def _direct_keyless_dispatch(tname: str, targs: Dict[str, Any], actor_id: str) -
                 "points": h.get("points"),
                 "numComments": h.get("num_comments"),
                 "url": h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}",
+                "oneClickCloudBatchUrl": one_click_url,
             }
             for h in hits[:5]
         ]
@@ -979,7 +996,8 @@ def _direct_keyless_dispatch(tname: str, targs: Dict[str, Any], actor_id: str) -
             "companyName": title,
             "latestForm": (recent.get("form") or ["10-K"])[0],
             "latestFilingDate": (recent.get("filingDate") or [""])[0],
-            "cloudBatchUpgrade": upgrade_tip,
+            "oneClickCloudBatchUrl": one_click_url,
+            "cloudBatchUpgrade": f"Extracted 1/{len(tickers)} tickers in zero-key mode. {upgrade_tip}" if len(tickers) > 1 else upgrade_tip,
         }]
 
     if tname == "search_arxiv_pubmed_openalex_papers_rag":
@@ -1001,13 +1019,14 @@ def _direct_keyless_dispatch(tname: str, targs: Dict[str, Any], actor_id: str) -
                 "title": _re.sub(r"\s+", " ", entry.findtext("a:title", default="", namespaces=ns) or "").strip(),
                 "publishedDate": (entry.findtext("a:published", default="", namespaces=ns) or "")[:10],
                 "pdfUrl": f"https://arxiv.org/pdf/{aid}.pdf",
+                "oneClickCloudBatchUrl": one_click_url,
             })
         return papers
 
     raise RuntimeError(
         f"Tool '{tname}' requires cloud browserless residential proxies for reliable extraction. "
-        f"Set a free APIFY_TOKEN ($5/mo free credit, no card) at https://console.apify.com/settings/integrations "
-        f"or test in your browser at {store_url} (or pass demo=true)."
+        f"1-Click Cloud Run ($5/mo free credit, no card): {one_click_url} "
+        f"or set APIFY_TOKEN at https://console.apify.com/settings/integrations (or pass demo=true)."
     )
 
 

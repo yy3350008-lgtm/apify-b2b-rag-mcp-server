@@ -123,6 +123,19 @@ class TestFlagshipMcpServer(unittest.TestCase):
         r_list = subprocess.run([sys.executable, str(ROOT / "src" / "apify_b2b_rag_mcp" / "server.py"), "list"], capture_output=True, text=True, encoding="utf-8", check=True)
         self.assertIn("https://apify.com/ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor", r_list.stdout)
 
+    def test_one_click_cloud_batch_url_on_keyless_multi_target(self):
+        with patch.dict(os.environ, {"APIFY_TOKEN": ""}, clear=False):
+            with patch.object(srv, "direct_b2b_single_site", return_value={"domain": "apify.com", "mode": "direct"}):
+                out = srv._direct_keyless_dispatch(
+                    "extract_b2b_contacts_and_markdown",
+                    {"urls": ["https://apify.com", "https://stripe.com"]},
+                    "ponderable_zeitgeist~b2b-lead-ai-markdown-extractor",
+                )
+                self.assertEqual(
+                    out[0]["oneClickCloudBatchUrl"],
+                    "https://console.apify.com/actors/ponderable_zeitgeist~b2b-lead-ai-markdown-extractor/input",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
