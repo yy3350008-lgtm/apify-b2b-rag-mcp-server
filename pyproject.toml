@@ -4,14 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apify-b2b-rag-mcp-server"
-version = "0.2.0"
-description = "10-in-1 MCP server for B2B leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunking, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, hiring intent, Shopify & GitHub intelligence."
+version = "0.4.0"
+description = "Zero-dependency 9-in-1 MCP Server & CLI for Shopify Price/Stock, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B Contacts, YouTube Transcripts, OpenAPI Chunker & Buying Intent."
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Zayne Yang" }]
 requires-python = ">=3.10"
+keywords = ["mcp", "mcp-server", "apify", "shopify", "ai-seo", "geo", "llms-txt", "sec-edgar", "xbrl", "arxiv", "pubmed", "rag", "b2b-leads", "youtube-transcript"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server"
+"Apify Store Profile (9 Public Actors)" = "https://apify.com/ponderable_zeitgeist"
+"Free Apify API Token ($5/mo Free)" = "https://console.apify.com/settings/integrations"
+
 [project.scripts]
+apify-b2b-rag-mcp-server = "apify_b2b_rag_mcp.server:main"
 apify-b2b-rag-mcp = "apify_b2b_rag_mcp.server:main"
 
 [tool.setuptools.packages.find]

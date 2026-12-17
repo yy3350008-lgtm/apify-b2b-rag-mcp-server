@@ -1,0 +1,3 @@
+[console_scripts]
+apify-b2b-rag-mcp = apify_b2b_rag_mcp.server:main
+apify-b2b-rag-mcp-server = apify_b2b_rag_mcp.server:main

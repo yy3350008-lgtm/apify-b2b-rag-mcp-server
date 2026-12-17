@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "apify-b2b-rag-mcp-server",
+  "display_name": "Apify 9-in-1 B2B, Shopify, GEO, SEC XBRL & Scientific RAG Suite",
+  "version": "0.4.0",
+  "description": "9-in-1 MCP suite for Shopify pricing, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B leads, YouTube chapters & OpenAPI RAG.",
+  "author": {
+    "name": "Zayne Yang",
+    "url": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server.git"
+  },
+  "homepage": "https://apify.com/ponderable_zeitgeist",
+  "support": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/issues",
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "src/apify_b2b_rag_mcp/server.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/src/apify_b2b_rag_mcp/server.py",
+        "mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  },
+  "user_config": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API Token",
+      "description": "Free Apify API token ($5/month free credits = ~1,000-10,000+ items/mo, no card needed) from https://console.apify.com/settings/integrations",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

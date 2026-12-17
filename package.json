@@ -1,0 +1,41 @@
+{
+  "name": "apify-b2b-rag-mcp-server",
+  "version": "0.4.0",
+  "description": "Zero-dependency 9-in-1 MCP Server & CLI for Shopify Price/Stock, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B Contacts, YouTube Transcripts, OpenAPI Chunker & Buying Intent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Zayne Yang",
+  "homepage": "https://apify.com/ponderable_zeitgeist",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server.git"
+  },
+  "bin": {
+    "apify-b2b-rag-mcp-server": "./bin/cli.mjs",
+    "apify-b2b-rag-mcp": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "apify",
+    "shopify",
+    "ai-seo",
+    "geo",
+    "llms-txt",
+    "sec-edgar",
+    "xbrl",
+    "arxiv",
+    "pubmed",
+    "rag",
+    "b2b-leads"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

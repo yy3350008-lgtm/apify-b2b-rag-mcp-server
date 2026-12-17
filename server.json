@@ -1,9 +1,30 @@
 {
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yy3350008-lgtm/apify-b2b-rag-mcp-server",
-  "description": "10-in-1 MCP suite for B2B leads, AI Search GEO/SEO audit, docs/OpenAPI RAG chunking, SEC EDGAR XBRL, arXiv/PubMed, YouTube chapters, HN/Hiring intent, Shopify & GitHub intelligence.",
-  "version": "0.2.0",
+  "title": "Apify 9-in-1 B2B, Shopify, GEO, SEC XBRL & Scientific RAG Suite",
+  "description": "9-in-1 MCP suite for Shopify pricing, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed, B2B leads & YouTube RAG.",
+  "websiteUrl": "https://apify.com/ponderable_zeitgeist",
   "repository": {
     "url": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server",
     "source": "github"
-  }
+  },
+  "version": "0.4.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/download/v0.4.0/apify-b2b-rag-mcp-server.mcpb",
+      "fileSha256": "95a459448641ea6311bdd4b8c802be44214aa1e4917e841aa53347e6665e645f",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token (free $5/mo starter tier covers ~1,000-10,000+ items/mo, no credit card needed)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
 }
