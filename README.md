@@ -107,3 +107,7 @@ Showing lines 1-105 of 105
 104: - **[10-in-1 Zero-Browser AI RAG & B2B Python + FastAPI + MCP Source Suite ($19)](https://6982433085133.gumroad.com/l/ai-rag-b2b-python-mcp-suite)** — Complete commercial Python source for all 10 extraction engines, FastAPI OpenAPI 3.0 Gateway, MCP Server, runnable Colab notebook, and commercial team license.
 105: - **[3x Commercial n8n AI, SEC EDGAR XBRL & Shopify Automation Workflows Pack ($9)](https://6982433085133.gumroad.com/l/n8n-ai-sec-shopify-workflows)** — Production `.n8n.json` workflows (20-node SEC EDGAR XBRL Risk Alert, Competitor Shopify SKU Price/Stock Monitor, and B2B Contact + GEO Sales Router).
 - **Hire Direct on Fiverr (Escrow-Protected, 24–48h Turnaround)**: [https://www.fiverr.com/zeitgeist_ai](https://www.fiverr.com/zeitgeist_ai) — custom Python/Playwright/Scrapling extractors, private MCP servers, and n8n AI automations.
+
+## Companion Open-Source CLI & MCP Server
+
+- **[shopify-price-ai-seo-mcp](https://github.com/yy3350008-lgtm/shopify-price-ai-seo-mcp)** — Zero-dependency Python CLI + stdio MCP Server dedicated to Shopify Competitor Price/Stock Monitoring and AI SEO / GEO (`llms.txt`, `GPTBot`/`ClaudeBot`, Schema.org) Website Auditing (includes instant `--demo` mode and GitHub Actions daily monitor template).
