@@ -38,9 +38,70 @@ class TestFlagshipMcpServer(unittest.TestCase):
         with patch.dict(os.environ, {"APIFY_TOKEN": "", "APIFY_API_TOKEN": "apify_api_test2"}, clear=False):
             self.assertEqual(srv._resolve_apify_token(), "apify_api_test2")
 
+    def test_zero_key_html_markdown_and_b2b_signal_extractors(self):
+        sample_html = """<!doctype html>
+        <html><head>
+          <title>OrbitFlow AI — Enterprise Workflow Platform</title>
+          <script src="/_next/static/chunks/main.js"></script>
+          <script src="https://js.stripe.com/v3/"></script>
+          <script src="https://js.hs-scripts.com/12345.js"></script>
+        </head><body>
+          <h1>Automate Revenue Operations</h1>
+          <p>Reach our sales engineering team at <a href="mailto:sales@orbitflow.io">sales@orbitflow.io</a> or <a href="tel:+1-415-555-0199">+1-415-555-0199</a>.</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/company/orbitflow">LinkedIn</a></li>
+            <li><a href="https://github.com/orbitflow-ai">GitHub</a></li>
+          </ul>
+          <img src="logo@2x.png" />
+        </body></html>"""
+        title, md = srv.html_to_clean_markdown(sample_html, base_url="https://orbitflow.io")
+        self.assertEqual(title, "OrbitFlow AI — Enterprise Workflow Platform")
+        self.assertIn("# Automate Revenue Operations", md)
+        self.assertIn("[sales@orbitflow.io](mailto:sales@orbitflow.io)", md)
+
+        sig = srv.extract_b2b_signals_from_html(sample_html, headers={"server": "cloudflare"})
+        self.assertEqual(sig["emails"], ["sales@orbitflow.io"])
+        self.assertIn("+1-415-555-0199", sig["phones"])
+        self.assertEqual(sig["socialProfiles"]["linkedin"], "https://www.linkedin.com/company/orbitflow")
+        self.assertEqual(sig["socialProfiles"]["github"], "https://github.com/orbitflow-ai")
+        for expected_tech in ("Next.js", "Stripe", "HubSpot", "Cloudflare"):
+            self.assertIn(expected_tech, sig["techStack"])
+
+    def test_zero_key_rag_chunker_and_auto_cloud_switch(self):
+        md_doc = "# Getting Started\nInstall in 1 line.\n\n## Authentication\nPass Bearer token in header."
+        chunks = srv.chunk_markdown_for_rag(md_doc, "https://docs.orbitflow.io/guide")
+        self.assertEqual(len(chunks), 2)
+        self.assertTrue(chunks[0]["mcpResourceUri"].startswith("docs://docs.orbitflow.io/chunk-1#"))
+
+        # Without APIFY_TOKEN -> routes to _direct_keyless_dispatch
+        with patch.dict(os.environ, {"APIFY_TOKEN": "", "APIFY_API_TOKEN": ""}, clear=False):
+            with patch.object(srv, "_direct_keyless_dispatch", return_value=[{"mode": "direct_stdlib_single_site", "domain": "apify.com"}]) as m_dir:
+                resp = srv.handle_request({
+                    "jsonrpc": "2.0",
+                    "id": 10,
+                    "method": "tools/call",
+                    "params": {"name": "extract_b2b_contacts_and_markdown", "arguments": {"urls": ["https://apify.com"]}},
+                })
+                m_dir.assert_called_once()
+                self.assertFalse(resp["result"]["isError"])
+                self.assertEqual(json.loads(resp["result"]["content"][0]["text"])[0]["mode"], "direct_stdlib_single_site")
+
+        # With APIFY_TOKEN -> routes to call_apify_actor
+        with patch.dict(os.environ, {"APIFY_TOKEN": "apify_api_live_token"}, clear=False):
+            with patch.object(srv, "call_apify_actor", return_value=[{"mode": "apify_cloud", "domain": "apify.com"}]) as m_cloud:
+                resp_c = srv.handle_request({
+                    "jsonrpc": "2.0",
+                    "id": 11,
+                    "method": "tools/call",
+                    "params": {"name": "extract_b2b_contacts_and_markdown", "arguments": {"urls": ["https://apify.com"]}},
+                })
+                m_cloud.assert_called_once()
+                self.assertFalse(resp_c["result"]["isError"])
+                self.assertEqual(json.loads(resp_c["result"]["content"][0]["text"])[0]["mode"], "apify_cloud")
+
     def test_mcp_initialize_tools_list_and_offline_demo_call(self):
         init = srv.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
-        self.assertEqual(init["result"]["serverInfo"]["version"], "0.4.0")
+        self.assertEqual(init["result"]["serverInfo"]["version"], "0.5.0")
 
         tl = srv.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         self.assertEqual(len(tl["result"]["tools"]), 10)

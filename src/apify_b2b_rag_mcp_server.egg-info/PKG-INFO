@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: apify-b2b-rag-mcp-server
-Version: 0.4.0
+Version: 0.5.0
 Summary: Zero-dependency 9-in-1 MCP Server & CLI for Shopify Price/Stock, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B Contacts, YouTube Transcripts, OpenAPI Chunker & Buying Intent.
 Author: Zayne Yang
 License: MIT
@@ -20,28 +20,28 @@ Dynamic: license-file
 [![Glama MCP Server](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/yy3350008-lgtm/apify-b2b-rag-mcp-server)
 [![Install in Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=apify-b2b-rag&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJnaXQraHR0cHM6Ly9naXRodWIuY29tL3l5MzM1MDAwOC1sZ3RtL2FwaWZ5LWIyYi1yYWctbWNwLXNlcnZlciIsIm1jcCJdLCJlbnYiOnsiQVBJRllfVE9LRU4iOiJZT1VSX0ZSRUVfQVBJRllfVE9LRU4ifX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-1--Click_Install_MCP-007ACC?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=apify-b2b-rag&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22git%2Bhttps%3A//github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server%22%2C%22mcp%22%5D%2C%22env%22%3A%7B%22APIFY_TOKEN%22%3A%22YOUR_FREE_APIFY_TOKEN%22%7D%7D)
-[![Release v0.4.0](https://img.shields.io/badge/Release-v0.4.0_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest)
+[![Release v0.5.0](https://img.shields.io/badge/Release-v0.5.0_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **[English](README.md) · [简体中文 Showcase](README_ZH.md) · [Get Free `$5/mo` `APIFY_TOKEN` (No Credit Card)](https://console.apify.com/settings/integrations) · [SEC XBRL Benchmark on DEV.to](https://dev.to/yy3350008lgtm/stop-feeding-15-mb-ixbrl-html-to-llms-zero-clone-sec-edgar-xbrl-arxivpubmed-rag-via-mcp-in-1-3706) · [Shopify & GEO CI Guide on DEV.to](https://dev.to/yy3350008lgtm/automated-shopify-competitor-price-drift-ai-search-llmstxt-geo-ci-gate-in-1-line-503k)**
 
 ![Terminal Demo](assets/terminal-demo.svg)
 
-## 1-Command Zero-Clone Quickstart (No `git clone`, Zero Dependencies)
+## 1-Command Zero-Clone & Zero-API-Key Live Quickstart (`v0.5.0`)
 
-Preview all 9 live cloud extraction engines offline in 5 seconds via **`uvx`** or **`npx`**, or try any Actor directly in your browser using Apify's **$5/month free starter credit (no credit card required)**:
+**New in `v0.5.0` — Zero-API-Key Direct Single-Site Mode:** Extract **live** B2B emails, phones, social links, 30+ SaaS tech-stack tags, clean LLM/RAG Markdown, `/llms.txt` + `0–100` AI Search (GEO) audits, and RAG chunks on any public website immediately with **zero API keys** and **zero dependencies**. Need multi-domain batching (100+ sites), deep contact crawling, or residential anti-bot proxies? Set a free `APIFY_TOKEN` (**$5/month free starter credit, no credit card**) to auto-switch to Apify Cloud:
 
 ```bash
-# 1) uvx — Instant offline demo & 9-Actor catalog (or <1s prebuilt GitHub Release wheel)
-uvx git+https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server demo
-uvx git+https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server list
-uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.4.0-py3-none-any.whl demo
+# 1) Zero-Clone & Zero-API-Key LIVE Single-Site Run (<1s via prebuilt wheel or git, no token needed)
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl b2b https://apify.com --format markdown
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl geo https://apify.com --format markdown
+uvx https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl chunk https://apify.com/llms.txt --format markdown
 
 # 2) npx — Node.js / TypeScript environments (uses system Python 3.10+)
 npx -y github:yy3350008-lgtm/apify-b2b-rag-mcp-server demo
 
 # 3) pip — Virtualenv / global CLI install
-pip install https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.4.0-py3-none-any.whl
+pip install https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.0-py3-none-any.whl
 apify-b2b-rag-mcp-server demo
 ```
 
@@ -134,6 +134,15 @@ Grab your free API token at **[Apify Console → Integrations](https://console.a
 Prefer a focused lightweight CLI + GitHub Action for CI/CD pipelines?
 - **[`shopify-price-ai-seo-mcp`](https://github.com/yy3350008-lgtm/shopify-price-ai-seo-mcp)** — Dedicated Shopify Competitor Price/Stock Monitor & AI Search (`llms.txt` / GEO / Schema.org) PR CI Gate (`--fail-under-geo-score 80`).
 - **[`sec-edgar-arxiv-rag-mcp`](https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp)** — Dedicated SEC EDGAR `10-K`/`10-Q` US-GAAP XBRL Peer Benchmark & arXiv / PubMed / OpenAlex Literature RAG CLI + MCP.
+
+---
+
+## Self-Hosted Commercial Source Suite & Ready-to-Import n8n Workflows
+
+Prefer **air-gapped self-hosting** (zero recurring cloud API usage fees) or **ready-to-import `.n8n.json` automation workflows**?
+
+- **[10-in-1 Zero-Browser AI RAG & B2B Python + FastAPI + MCP Source Suite ($19)](https://6982433085133.gumroad.com/l/ai-rag-b2b-python-mcp-suite)** — Complete standalone commercial Python source for all 10 extraction engines (SEC EDGAR XBRL, Shopify SKU, AI Search/GEO, arXiv/PubMed, B2B Contacts, OpenAPI RAG, YouTube, GitHub, HN Buying Intent), unified FastAPI OpenAPI 3.0 Gateway, stdio MCP Server, and runnable Google Colab notebook.
+- **[3x Commercial n8n AI, SEC EDGAR XBRL & Shopify Automation Workflows Pack ($9)](https://6982433085133.gumroad.com/l/n8n-ai-sec-shopify-workflows)** — Production `.n8n.json` templates: 20-Node SEC EDGAR XBRL Financial Risk Alert -> Slack/Sheets, Competitor Shopify Multi-Variant Price-Drop & Restock Monitor -> Slack/Gmail, and Inbound Domain B2B Contact + GEO Score Sales Router.
 
 ## License
 
