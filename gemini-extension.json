@@ -1,17 +1,17 @@
 {
   "name": "apify-b2b-rag-mcp",
   "version": "0.5.2",
-  "description": "10-in-1 MCP suite: B2B contact leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunker, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, hiring intent, Shopify & GitHub intelligence.",
+  "description": "9-in-1 zero-API-key MCP suite: B2B contact leads, AI Search (GEO) SEO audit, docs/OpenAPI RAG chunker, SEC EDGAR XBRL, arXiv/PubMed papers, YouTube chapters, HN buying intent, Shopify & GitHub intelligence.",
   "mcpServers": {
     "apify-b2b-rag": {
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server",
+        "https://github.com/yy3350008-lgtm/apify-b2b-rag-mcp-server/releases/latest/download/apify_b2b_rag_mcp_server-0.5.2-py3-none-any.whl",
         "apify-b2b-rag-mcp"
       ],
       "env": {
-        "APIFY_API_TOKEN": "${APIFY_API_TOKEN}"
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
       }
     }
   }

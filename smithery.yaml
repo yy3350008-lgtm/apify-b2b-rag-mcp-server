@@ -10,7 +10,7 @@ startCommand:
         description: Optional Apify API token for multi-site cloud batch runs (leave empty for instant zero-API-key direct mode)
   commandFunction: |-
     (config) => ({
-      command: "apify-b2b-rag-mcp",
-      args: [],
+      command: "python3",
+      args: ["/app/src/apify_b2b_rag_mcp/server.py", "mcp"],
       env: config && config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
     })
