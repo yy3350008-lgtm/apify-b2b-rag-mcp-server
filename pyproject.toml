@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apify-b2b-rag-mcp-server"
-version = "0.5.1"
+version = "0.5.2"
 description = "Zero-dependency 9-in-1 MCP Server & CLI for Shopify Price/Stock, AI Search (GEO/llms.txt), SEC EDGAR XBRL, arXiv/PubMed RAG, B2B Contacts, YouTube Transcripts, OpenAPI Chunker & Buying Intent."
 readme = "README.md"
 license = { text = "MIT" }

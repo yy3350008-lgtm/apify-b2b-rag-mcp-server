@@ -101,7 +101,7 @@ class TestFlagshipMcpServer(unittest.TestCase):
 
     def test_mcp_initialize_tools_list_and_offline_demo_call(self):
         init = srv.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
-        self.assertEqual(init["result"]["serverInfo"]["version"], "0.5.1")
+        self.assertEqual(init["result"]["serverInfo"]["version"], "0.5.2")
 
         tl = srv.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         self.assertEqual(len(tl["result"]["tools"]), 10)

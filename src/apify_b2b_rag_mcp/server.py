@@ -17,7 +17,15 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as _ET
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 
 AI_BOTS: Tuple[str, ...] = (
     "GPTBot",
